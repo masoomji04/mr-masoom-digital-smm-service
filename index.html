@@ -507,6 +507,7 @@ footer {
       <h3>Pay using UPI ID</h3>
 
       <p id="upiIdDisplay">meenaji04@fam</p>
+      <button type="button" class="auth-btn-outline" onclick="copyUPI()">Copy UPI ID</button>
 
       <p class="note">
         Open your UPI app and make the payment using this UPI ID.
@@ -528,6 +529,14 @@ footer {
       onclick="submitPayment()"
     >
       Submit Payment Details
+    </button>
+       <button
+      type="button"
+      class="auth-btn-outline"
+      style="width:100%; margin-top:10px;"
+      onclick="editOrder()"
+    >
+      ← Edit Order
     </button>
 
     <p id="paymentStatus" class="note"></p>
@@ -786,10 +795,34 @@ document.getElementById("paymentMethod").addEventListener("change", function() {
     amount: order.price,
     paymentMethod: paymentMethod,
     utr: utr,
-    paymentStatus: "Waiting for Verification"
+        paymentStatus: "Waiting for Verification"
   });
-  }
+
+  const waText =
+    `New Order Received!\n` +
+    `Order ID: ${orderId}\n` +
+    `Service: ${order.service}\n` +
+    `Quantity: ${order.quantity}\n` +
+    `Link: ${order.link}\n` +
+    `Amount: ₹${order.price.toFixed(2)}\n` +
+    `Method: ${paymentMethod.toUpperCase()}\n` +
+    `UTR: ${utr}`;
+
+  window.open("https://wa.me/918114416631?text=" + encodeURIComponent(waText), "_blank");
+}
+
+function editOrder() {
+  document.getElementById("paymentSection").style.display = "none";
+  document.getElementById("order").style.display = "block";
+}
+
+function copyUPI() {
+  navigator.clipboard.writeText("meenaji04@fam");
+  alert("UPI ID copied: meenaji04@fam");
+}
+
 calculatePrice();
+
 </script>
 
 </body>
