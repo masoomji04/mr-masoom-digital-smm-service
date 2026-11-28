@@ -16,27 +16,7 @@ body {
   background: #080808;
   color: #fff;
   font-family: Arial, sans-serif;
-}<!-- Login Form -->
-<div id="loginForm">
-  <label>Email or Mobile</label>
-  <input type="text" id="loginIdentifier" placeholder="Enter email or mobile">
-  <label>Password</label>
-  <input type="password" id="loginPassword" placeholder="Enter password">
-  <button class="auth-btn" style="width:100%;" onclick="loginUser()">Login</button>
-</div>
-
-<!-- Sign Up Form -->
-<div id="signupForm" style="display:none;">
-  <label>Full Name</label>
-  <input type="text" id="signupName" placeholder="Enter your name">
-  <label>Email or Mobile</label>
-  <input type="text" id="signupIdentifier" placeholder="Enter email or mobile">
-  <label>Password</label>
-  <input type="password" id="signupPassword" placeholder="Create a password">
-  <button class="auth-btn" style="width:100%;" onclick="signupUser()">Create Account</button>
-</div>
-
-<p id="authMsg" class="auth-msg"></p>
+}
 
 :root {
   --gold: #d6ad45;
@@ -341,7 +321,12 @@ footer {
 </head>
 
 <body>
-
+<!-- Top Auth Bar -->
+<div class="auth-bar">
+  <span id="authUserDisplay" class="auth-user-name" style="display:none;"></span>
+  <button id="openLoginBtn" class="auth-btn" onclick="openAuthModal('login')">Login / Sign Up</button>
+  <button id="logoutBtn" class="auth-btn-outline" style="display:none;" onclick="logoutUser()">Logout</button>
+</div>
 <header>
   <div class="brand">
   MR MASOOM DIGITAL SMM SERVICE PVT LTD
