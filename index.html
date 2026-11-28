@@ -16,7 +16,27 @@ body {
   background: #080808;
   color: #fff;
   font-family: Arial, sans-serif;
-}
+}<!-- Login Form -->
+<div id="loginForm">
+  <label>Email or Mobile</label>
+  <input type="text" id="loginIdentifier" placeholder="Enter email or mobile">
+  <label>Password</label>
+  <input type="password" id="loginPassword" placeholder="Enter password">
+  <button class="auth-btn" style="width:100%;" onclick="loginUser()">Login</button>
+</div>
+
+<!-- Sign Up Form -->
+<div id="signupForm" style="display:none;">
+  <label>Full Name</label>
+  <input type="text" id="signupName" placeholder="Enter your name">
+  <label>Email or Mobile</label>
+  <input type="text" id="signupIdentifier" placeholder="Enter email or mobile">
+  <label>Password</label>
+  <input type="password" id="signupPassword" placeholder="Create a password">
+  <button class="auth-btn" style="width:100%;" onclick="signupUser()">Create Account</button>
+</div>
+
+<p id="authMsg" class="auth-msg"></p>
 
 :root {
   --gold: #d6ad45;
@@ -223,7 +243,101 @@ footer {
   margin: 0 auto;
   border-radius: 50%;
     }
-</style>
+</style>/* Auth Bar & Modal */
+.auth-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: #111;
+  border-bottom: 1px solid #333;
+}
+.auth-user-name {
+  color: var(--lightgold, #f5d061);
+  font-size: 14px;
+  font-weight: 600;
+}
+.auth-btn {
+  background: linear-gradient(135deg, #d4af37, #f5d061);
+  color: #000;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.auth-btn-outline {
+  background: transparent;
+  color: #f5d061;
+  border: 1px solid #f5d061;
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.auth-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+.auth-box {
+  background: #141414;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  max-width: 380px;
+  position: relative;
+  color: #fff;
+}
+.auth-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #aaa;
+}
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  background: #222;
+  color: #ccc;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.auth-tab.active {
+  background: #d4af37;
+  color: #000;
+}
+.auth-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0 12px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #1e1e1e;
+  color: #fff;
+  box-sizing: border-box;
+}
+.auth-msg {
+  font-size: 13px;
+  margin-top: 10px;
+  color: #ff6b6b;
+  text-align: center;
+}
 </head>
 
 <body>
@@ -435,7 +549,110 @@ footer {
   By MR MASOOM GROUPS
 </footer>
 
-<script>
+<script>function getUsers() {
+  return JSON.parse(localStorage.getItem("smm_users") || "[]");
+}
+
+function getCurrentUser() {
+  return JSON.parse(localStorage.getItem("smm_currentUser") || "null");
+}
+
+function updateAuthUI() {
+  const user = getCurrentUser();
+  const display = document.getElementById("authUserDisplay");
+  const loginBtn = document.getElementById("openLoginBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  if (user) {
+    display.textContent = "Hi, " + user.name;
+    display.style.display = "inline";
+    loginBtn.style.display = "none";
+    logoutBtn.style.display = "inline-block";
+  } else {
+    display.style.display = "none";
+    loginBtn.style.display = "inline-block";
+    logoutBtn.style.display = "none";
+  }
+}
+
+function openAuthModal(tab = "login", message = "") {
+  document.getElementById("authModal").style.display = "flex";
+  switchAuthTab(tab);
+  document.getElementById("authMsg").textContent = message;
+}
+
+function closeAuthModal() {
+  document.getElementById("authModal").style.display = "none";
+  document.getElementById("authMsg").textContent = "";
+}
+
+function switchAuthTab(tab) {
+  const isLogin = tab === "login";
+  document.getElementById("loginForm").style.display = isLogin ? "block" : "none";
+  document.getElementById("signupForm").style.display = isLogin ? "none" : "block";
+  document.getElementById("tabLogin").classList.toggle("active", isLogin);
+  document.getElementById("tabSignup").classList.toggle("active", !isLogin);
+  document.getElementById("authMsg").textContent = "";
+}
+
+function signupUser() {
+  const name = document.getElementById("signupName").value.trim();
+  const identifier = document.getElementById("signupIdentifier").value.trim().toLowerCase();
+  const password = document.getElementById("signupPassword").value;
+  const msg = document.getElementById("authMsg");
+
+  if (!name  !identifier  !password) {
+    msg.textContent = "Please fill all fields.";
+    return;
+  }
+
+  const users = getUsers();
+  if (users.some(u => u.identifier === identifier)) {
+    msg.textContent = "Account already exists. Please login.";
+    return;
+  }
+
+  const newUser = { name, identifier, password };
+  users.push(newUser);
+  localStorage.setItem("smm_users", JSON.stringify(users));
+  localStorage.setItem("smm_currentUser", JSON.stringify({ name, identifier }));
+
+  updateAuthUI();
+  closeAuthModal();
+}
+
+function loginUser() {
+  const identifier = document.getElementById("loginIdentifier").value.trim().toLowerCase();
+  const password = document.getElementById("loginPassword").value;
+  const msg = document.getElementById("authMsg");
+
+  const users = getUsers();
+  const found = users.find(u => u.identifier === identifier && u.password === password);
+
+  if (!found) {
+    msg.textContent = "Invalid email/mobile or password.";
+    return;
+  }
+
+  localStorage.setItem("smm_currentUser", JSON.stringify({ name: found.name, identifier: found.identifier }));
+  updateAuthUI();
+  closeAuthModal();
+}
+
+function logoutUser() {
+  localStorage.removeItem("smm_currentUser");
+  updateAuthUI();
+}
+
+function requireLogin() {
+  if (!getCurrentUser()) {
+    openAuthModal("login", "Order karne ke liye pehle Login ya Sign Up karein.");
+    return false;
+  }
+  return true;
+}
+
+window.addEventListener("DOMContentLoaded", updateAuthUI);
 const rates = {
   ig_followers: 100,
   ig_likes: 30,
@@ -465,7 +682,8 @@ function calculatePrice() {
 service.addEventListener("change", calculatePrice);
 quantity.addEventListener("input", calculatePrice);
 
-function placeOrder() {
+function placeOrder() { 
+if(!requirelogin() ) return;
   const link = document.getElementById("link").value.trim();
   const qty = Number(quantity.value);
 
