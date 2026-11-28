@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner Admin Panel - MR MASOOM SMM</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080808;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  padding-bottom: 40px;
+}
+:root { --gold: #d6ad45; --lightgold: #ffe49a; --card: #151515; }
+header {
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #3b3018;
+  background: #111;
+}
+.brand { color: var(--lightgold); font-weight: bold; font-size: 17px; }
+.btn {
+  background: linear-gradient(135deg, #f5d77c, #b68a27);
+  color: #080808;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn-outline {
+  background: transparent;
+  color: var(--lightgold);
+  border: 1px solid var(--gold);
+  padding: 8px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.container { max-width: 950px; margin: 20px auto; padding: 0 15px; }
+.login-box {
+  max-width: 380px;
+  margin: 60px auto;
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 24px;
+}
+.login-box h2 { color: var(--lightgold); margin-top: 0; text-align: center; }
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 14px;
+  border: 1px solid #514426;
+  background: #080808;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 15px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid #3c321e;
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+.stat-card small { color: #aaa; display: block; }
+.stat-card strong { color: var(--lightgold); font-size: 22px; display: block; margin-top: 4px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.tab {
+  padding: 9px 14px;
+  background: #1a1a1a;
+  color: #ccc;
+  border: 1px solid #333;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 13px;
+}
+.tab.active { background: var(--gold); color: #000; border-color: var(--gold); }
+.card {
+  background: var(--card);
+  border: 1px solid #3c321e;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.b-wait { background: #4a3800; color: #ffd666; }
+.b-verified { background: #0d3b66; color: #7cc6fe; }
+.b-proc { background: #3b1d5e; color: #d8a7ff; }
+.b-done { background: #0f4c29; color: #6ee7b7; }
+.b-rej { background: #5c1212; color: #fca5a5; }
+.info-row { font-size: 14px; color: #ddd; line-height: 1.6; word-break: break-word; }
+.info-row a { color: var(--lightgold); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.act-btn {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.a-verify { background: #1d4ed8; color: #fff; }
+.a-proc { background: #7e22ce; color: #fff; }
+.a-done { background: #15803d; color: #fff; }
+.a-rej { background: #b91c1c; color: #fff; }
+.msg { color: #ff6b6b; text-align: center; font-size: 13px; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">♛ MR MASOOM OWNER PANEL</div>
+  <div id="headerBtns" style="display:none; gap:8px;">
+    <a href="index.html" class="btn-outline" style="text-decoration:none; font-size:13px;">Website</a>
+    <button id="logoutBtn" class="btn-outline" style="font-size:13px;">Logout</button>
+  </div>
+</header>
+
+<div id="loginView" class="login-box">
+  <h2>Owner Login</h2>
+  <input id="adminEmail" type="email" value="meenaji0430@gmail.com" placeholder="Owner Email">
+  <input id="adminPass" type="password" placeholder="Password">
+  <button id="loginBtn" class="btn" style="width:100%;">Login to Admin Panel</button>
+  <div id="loginMsg" class="msg"></div>
+</div>
+
+<div id="panelView" class="container" style="display:none;">
+  <div class="stats">
+    <div class="stat-card"><small>Total Orders</small><strong id="stTotal">0</strong></div>
+    <div class="stat-card"><small>Waiting Verify</small><strong id="stWait">0</strong></div>
+    <div class="stat-card"><small>Verified / Proc</small><strong id="stVer">0</strong></div>
+    <div class="stat-card"><small>Completed</small><strong id="stDone">0</strong></div>
+    <div class="stat-card"><small>Total Users</small><strong id="stUsers">0</strong></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="all">All Orders</button>
+    <button class="tab" data-tab="Waiting for Verification">Waiting Verify</button>
+    <button class="tab" data-tab="Payment Verified">Verified</button>
+    <button class="tab" data-tab="Completed">Completed</button>
+    <button class="tab" data-tab="users">Registered Users</button>
+  </div>
+
+  <div id="listContainer">Loading...</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const OWNER_EMAIL = "meenaji0430@gmail.com";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBj6lGLin-KRJOpV1w8IWAEmrHfHVwHPkY",
+  authDomain: "mr-masoom-smm.firebaseapp.com",
+  projectId: "mr-masoom-smm",
+  storageBucket: "mr-masoom-smm.firebasestorage.app",
+  messagingSenderId: "77814188324",
+  appId: "1:77814188324:web:00c6c3dc1c6046efa38bb1"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let allOrders = [];
+let allUsers = [];
+let currentTab = "all";
+let unsubOrders = null;
+let unsubUsers = null;
+
+document.getElementById("loginBtn").addEventListener("click", async () => {
+  const email = document.getElementById("adminEmail").value.trim().toLowerCase();
+  const pass = document.getElementById("adminPass").value;
+  const msg = document.getElementById("loginMsg");
+  msg.textContent = "";
+  if (email !== OWNER_EMAIL) {
+    msg.textContent = "Sirf Owner Email (" + OWNER_EMAIL + ") se login kar sakte hain.";
+    return;
+  }
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+  } catch (e) {
+    msg.textContent = "Login failed: " + e.message;
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentTab = btn.dataset.tab;
+    render();
+  });
+});
+
+onAuthStateChanged(auth, (user) => {
+  if (user && user.email.toLowerCase() === OWNER_EMAIL) {
+    document.getElementById("loginView").style.display = "none";
+    document.getElementById("panelView").style.display = "block";
+    document.getElementById("headerBtns").style.display = "flex";
+    startListening();
+  } else {
+    if (user) {
+      signOut(auth);
+      document.getElementById("loginMsg").textContent = "Access Denied: Owner account required.";
+    }
+    if (unsubOrders) unsubOrders();
+    if (unsubUsers) unsubUsers();
+    document.getElementById("loginView").style.display = "block";
+    document.getElementById("panelView").style.display = "none";
+    document.getElementById("headerBtns").style.display = "none";
+  }
+});
+
+function startListening() {
+  unsubOrders = onSnapshot(collection(db, "orders"), (snap) => {
+    allOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    allOrders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    updateStats();
+    render();
+  });
+
+  unsubUsers = onSnapshot(collection(db, "users"), (snap) => {
+    allUsers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    allUsers.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    updateStats();
+    render();
+  });
+}
+
+function updateStats() {
+  document.getElementById("stTotal").textContent = allOrders.length;
+  document.getElementById("stWait").textContent = allOrders.filter(o => o.status === "Waiting for Verification").length;
+  document.getElementById("stVer").textContent = allOrders.filter(o => o.status === "Payment Verified" || o.status === "Processing").length;
+  document.getElementById("stDone").textContent = allOrders.filter(o => o.status === "Completed").length;
+  document.getElementById("stUsers").textContent = allUsers.length;
+}
+
+function badgeClass(status) {
+  if (status === "Payment Verified") return "b-verified";
+  if (status === "Processing") return "b-proc";
+  if (status === "Completed") return "b-done";
+  if (status === "Rejected") return "b-rej";
+  return "b-wait";
+}
+
+function makeLine(label, val) {
+  const div = document.createElement("div");
+  div.className = "info-row";
+  const b = document.createElement("strong");
+  b.textContent = label + ": ";
+  div.appendChild(b);
+  div.appendChild(document.createTextNode(val || "-"));
+  return div;
+}
+
+async function setOrderStatus(docId, newStatus) {
+  try {
+    await updateDoc(doc(db, "orders", docId), { status: newStatus });
+  } catch (e) {
+    alert("Error updating: " + e.message);
+  }
+}
+
+function render() {
+  const box = document.getElementById("listContainer");
+  box.innerHTML = "";
+
+  if (currentTab === "users") {
+    if (!allUsers.length) { box.textContent = "Abhi koi user registered nahi hai."; return; }
+    allUsers.forEach(u => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.appendChild(makeLine("Name", u.name));
+      card.appendChild(makeLine("Email", u.email));
+      card.appendChild(makeLine("Mobile", u.phone || "-"));
+      card.appendChild(makeLine("Joined", u.createdAt ? new Date(u.createdAt).toLocaleString() : "-"));
+      box.appendChild(card);
+    });
+    return;
+  }
+
+  const filtered = currentTab === "all" ? allOrders : allOrders.filter(o => o.status === currentTab);
+  if (!filtered.length) { box.textContent = "Is category mein koi order nahi hai."; return; }
+
+  filtered.forEach(o => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const top = document.createElement("div");
+    top.className = "card-top";
+    const oid = document.createElement("strong");
+    oid.style.color = "#ffe49a";
+    oid.textContent = o.orderId || o.id;
+    const badge = document.createElement("span");
+    badge.className = "badge " + badgeClass(o.status);
+    badge.textContent = o.status || "Waiting for Verification";
+    top.appendChild(oid);
+    top.appendChild(badge);
+    card.appendChild(top);
+
+    card.appendChild(makeLine("Customer", (o.userName || "") + " (" + (o.userEmail || "") + ")"));
+    card.appendChild(makeLine("Service", o.service + " | Qty: " + o.quantity + " | ₹" + Number(o.amount || 0).toFixed(2)));
+    card.appendChild(makeLine("UTR / Method", (o.utr || "-") + " (" + (o.paymentMethod || "").toUpperCase() + ")"));
+
+    const linkRow = document.createElement("div");
+    linkRow.className = "info-row";
+    const lb = document.createElement("strong");
+    lb.textContent = "Link: ";
+    linkRow.appendChild(lb);
+    const a = document.createElement("a");
+    a.href = o.link || "#";
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = o.link || "-";
+    linkRow.appendChild(a);
+    card.appendChild(linkRow);
+
+    card.appendChild(makeLine("Time", o.createdAt ? new Date(o.createdAt).toLocaleString() : "-"));
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const btns = [
+      { label: "✅ Verify Payment", status: "Payment Verified", cls: "a-verify" },
+      { label: "🚀 Processing", status: "Processing", cls: "a-proc" },
+      { label: "🎉 Completed", status: "Completed", cls: "a-done" },
+      { label: "❌ Reject", status: "Rejected", cls: "a-rej" }
+    ];
+    btns.forEach(b => {
+      const btn = document.createElement("button");
+      btn.className = "act-btn " + b.cls;
+      btn.textContent = b.label;
+      btn.addEventListener("click", () => setOrderStatus(o.id, b.status));
+      actions.appendChild(btn);
+    });
+
+    card.appendChild(actions);
+    box.appendChild(card);
+  });
+}
+</script>
+</body>
+</html>
