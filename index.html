@@ -326,7 +326,7 @@ footer {
     </div>
 
     <button class="button" onclick="placeOrder()">
-      Continue on WhatsApp
+  Continue
     </button>
 
     <p class="note">
@@ -336,6 +336,83 @@ footer {
   </div>
 </section>
 
+  <section class="section" id="paymentSection" style="display:none;">
+
+  <h2>Complete Your Payment</h2>
+
+  <div class="order-box">
+
+    <h3 style="color:var(--lightgold);">
+      Order Summary
+    </h3>
+
+    <p id="paymentOrderSummary"></p>
+
+    <div class="total">
+      <small>Amount to Pay</small>
+      <h2 id="paymentAmount">₹0.00</h2>
+    </div>
+
+    <label for="paymentMethod">Select Payment Method</label>
+
+    <select id="paymentMethod">
+      <option value="">Choose Payment Method</option>
+      <option value="qr">Pay using QR Code</option>
+      <option value="upi">Pay using UPI ID</option>
+    </select>
+
+    <div id="qrPayment" style="display:none; text-align:center;">
+
+      <h3>Scan & Pay</h3>
+
+      <img
+        src="payment-qr.png"
+        alt="Payment QR Code"
+        style="width:220px; max-width:100%;"
+      >
+
+      <p>Scan the QR code using any UPI app.</p>
+
+    </div>
+
+    <div id="upiPayment" style="display:none;">
+
+      <h3>Pay using UPI ID</h3>
+
+      <p id="upiIdDisplay">meenaji04@fam</p>
+
+      <p class="note">
+        Open your UPI app and make the payment using this UPI ID.
+      </p>
+
+    </div>
+
+    <label for="utr">UTR / Reference ID</label>
+
+    <input
+      id="utr"
+      type="text"
+      placeholder="Enter payment reference number"
+    >
+
+    <button
+      class="button"
+      style="margin-top:20px;"
+      onclick="submitPayment()"
+    >
+      Submit Payment Details
+    </button>
+
+    <p id="paymentStatus" class="note"></p>
+
+    <p class="note">
+      If you cannot find your UTR, contact us on WhatsApp
+      with your payment screenshot for verification.
+    </p>
+
+  </div>
+
+                                         </section>
 <section class="support" id="support">
   <h2>Need Help?</h2>
 
@@ -405,21 +482,82 @@ function placeOrder() {
   const name = service.options[service.selectedIndex].text;
   const price = (rates[service.value] / 1000) * qty;
 
-  const message =
-    "Hello MR MASOOM DIGITAL SMM SERVICE!\n\n" +
-    "I want to place an order.\n" +
-    "Service: " + name + "\n" +
-    "Quantity: " + qty + "\n" +
-    "Link: " + link + "\n" +
-    "Estimated Price: ₹" + price.toFixed(2);
+  window.pendingOrder = {
+    service: name,
+    quantity: qty,
+    link: link,
+    price: price
+  };
 
-  const whatsappURL =
-    "https://wa.me/918114416631?text=" +
-    encodeURIComponent(message);
+  document.getElementById("paymentOrderSummary").innerHTML =
+    "<strong>Service:</strong> " + name + "<br>" +
+    "<strong>Quantity:</strong> " + qty + "<br>" +
+    "<strong>Link:</strong> " + link;
 
-  window.open(whatsappURL, "_blank");
+  document.getElementById("paymentAmount").textContent =
+    "₹" + price.toFixed(2);
+
+  document.getElementById("order").style.display = "none";
+  document.getElementById("paymentSection").style.display = "block";
+
+  document.getElementById("paymentSection").scrollIntoView({
+    behavior: "smooth"
+  });
+  }
 }
+document.getElementById("paymentMethod").addEventListener("change", function() {
+  document.getElementById("qrPayment").style.display =
+    this.value === "qr" ? "block" : "none";
 
+  document.getElementById("upiPayment").style.display =
+    this.value === "upi" ? "block" : "none";
+});
+  function submitPayment() {
+  const paymentMethod = document.getElementById("paymentMethod").value;
+  const utr = document.getElementById("utr").value.trim();
+  const status = document.getElementById("paymentStatus");
+
+  if (!window.pendingOrder) {
+    alert("Please place your order first.");
+    return;
+  }
+
+  if (!paymentMethod) {
+    alert("Please select a payment method.");
+    return;
+  }
+
+  if (!utr) {
+    alert("Please enter your UTR / Reference ID.");
+    return;
+  }
+
+  const order = window.pendingOrder;
+
+  const orderId = "MRM" + Date.now();
+
+  status.innerHTML =
+    "<strong>Payment Submitted Successfully!</strong><br>" +
+    "Order ID: " + orderId + "<br>" +
+    "Payment Status: Waiting for Verification<br>" +
+    "Our team will verify your payment shortly.";
+
+  status.style.color = "#ffe49a";
+
+  document.getElementById("utr").disabled = true;
+  document.getElementById("paymentMethod").disabled = true;
+
+  console.log("Payment submitted:", {
+    orderId: orderId,
+    service: order.service,
+    quantity: order.quantity,
+    link: order.link,
+    amount: order.price,
+    paymentMethod: paymentMethod,
+    utr: utr,
+    paymentStatus: "Waiting for Verification"
+  });
+  }
 calculatePrice();
 </script>
 
