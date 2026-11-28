@@ -588,7 +588,7 @@ function signupUser() {
   const password = document.getElementById("signupPassword").value;
   const msg = document.getElementById("authMsg");
 
-  if (!name  !identifier  !password) {
+  if (!name || !identifier || !password) {
     msg.textContent = "Please fill all fields.";
     return;
   }
@@ -670,7 +670,7 @@ service.addEventListener("change", calculatePrice);
 quantity.addEventListener("input", calculatePrice);
 
 function placeOrder() { 
-if(!requirelogin() ) return;
+if(!requireLogin() ) return;
   const link = document.getElementById("link").value.trim();
   const qty = Number(quantity.value);
 
