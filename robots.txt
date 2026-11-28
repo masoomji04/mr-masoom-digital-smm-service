@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://masoomji04.github.io/mr-masoom-digital-smm-service/sitemap.xml
