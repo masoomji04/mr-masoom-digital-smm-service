@@ -329,6 +329,32 @@ footer {
   <button id="openLoginBtn" class="auth-btn" onclick="openAuthModal('login')">Login / Sign Up</button>
   <button id="logoutBtn" class="auth-btn-outline" style="display:none;" onclick="logoutUser()">Logout</button>
 </div>
+  <!-- Auth Modal -->
+<div id="authModal" class="auth-modal">
+  <div class="auth-box">
+    <span class="auth-close" onclick="closeAuthModal()">&times;</span>
+    <div class="auth-tabs">
+      <button id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+      <button id="tabSignup" class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+    </div>
+
+    <div id="loginForm">
+      <input id="loginIdentifier" type="text" placeholder="Email or Mobile Number">
+      <input id="loginPassword" type="password" placeholder="Password">
+      <button class="auth-btn" style="width:100%;" onclick="loginUser()">Login</button>
+    </div>
+
+    <div id="signupForm" style="display:none;">
+      <input id="signupName" type="text" placeholder="Full Name">
+      <input id="signupIdentifier" type="text" placeholder="Email or Mobile Number">
+      <input id="signupPassword" type="password" placeholder="Create Password">
+      <button class="auth-btn" style="width:100%;" onclick="signupUser()">Create Account</button>
+    </div>
+
+    <div id="authMsg" class="auth-msg"></div>
+  </div>
+</div>
+
 <header>
   <div class="brand">
   MR MASOOM DIGITAL SMM SERVICE PVT LTD
